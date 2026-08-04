@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#111827" />
+  <title>Habit Tracker Pro</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div>
+        <div class="brand">Habit Tracker Pro</div>
+        <p class="muted">Agustus 2026</p>
+      </div>
+      <nav class="nav">
+        <button class="nav-item active" data-view="dashboard">Dashboard</button>
+        <button class="nav-item" data-view="calendar">Kalender</button>
+        <button class="nav-item" data-view="achievements">Achievement</button>
+      </nav>
+      <div class="sidebar-card">
+        <div class="label">Streak</div>
+        <div class="big" id="streakValue">0</div>
+        <div class="muted" id="streakBadge">Belum ada badge</div>
+      </div>
+      <div class="sidebar-card">
+        <div class="label">XP</div>
+        <div class="big" id="xpValue">0</div>
+        <div class="muted">Level <span id="levelValue">1</span></div>
+      </div>
+      <button id="printBtn" class="primary-btn">Print ke PDF</button>
+    </aside>
+
+    <main class="main">
+      <header class="hero">
+        <div>
+          <h1>Dashboard Habit Harian</h1>
+          <p class="muted">Checklist latihan dan belajar untuk 30 hari.</p>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-card">
+            <div class="label">Progress Harian</div>
+            <div class="big" id="dailyProgress">0%</div>
+          </div>
+          <div class="stat-card">
+            <div class="label">Progress Bulanan</div>
+            <div class="big" id="monthlyProgress">0%</div>
+          </div>
+          <div class="stat-card">
+            <div class="label">Target Selesai</div>
+            <div class="big" id="doneCount">0/0</div>
+          </div>
+        </div>
+      </header>
+
+      <section class="dashboard-grid" id="dashboardView">
+        <div class="panel wide">
+          <div class="panel-head">
+            <h2>Progress Bulanan</h2>
+            <span class="pill" id="monthPill">0%</span>
+          </div>
+          <canvas id="progressChart" height="120"></canvas>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h2>XP & Level</h2></div>
+          <div class="xp-ring"><div class="xp-ring-inner"><span id="xpPercent">0%</span></div></div>
+          <p class="muted center">Setiap checklist selesai memberi XP.</p>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h2>Achievement</h2></div>
+          <div id="badgeList" class="badge-list"></div>
+        </div>
+      </section>
+
+      <section class="panel view" id="calendarView">
+        <div class="panel-head">
+          <h2>Kalender Bulanan</h2>
+          <span class="muted">Merah = belum selesai, Hijau = selesai</span>
+        </div>
+        <div id="calendarGrid" class="calendar-grid"></div>
+      </section>
+
+      <section class="panel view" id="achievementsView">
+        <div class="panel-head"><h2>Daftar Achievement</h2></div>
+        <div id="achievementGrid" class="achievement-grid"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Checklist Harian</h2>
+          <span class="muted">Klik kotaknya untuk centang</span>
+        </div>
+        <div class="table-wrap">
+          <table id="habitTable">
+            <thead>
+              <tr>
+                <th>Tanggal</th><th>Hari</th><th>Belajar</th><th>Lari 5 km</th><th>Angkat Beban</th><th>Pull Up</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
